@@ -1,0 +1,78 @@
+# ==============================================================================
+# NASA C-MAPSS Predictive Maintenance System — .gitignore
+# Keeps repo lean & under GitHub / Git LFS free-tier limits while preserving
+# the working Streamlit app, all 16 deployed artifacts (14.1 MB), tests,
+# sample test datasets, notebooks, and final Markdown reports.
+# ==============================================================================
+
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+venv/
+.venv/
+.DS_Store
+Thumbs.db
+
+# Redundant CSV exports & large training files (available from NASA/Kaggle)
+*_dashboard.csv
+test_FD001.csv
+train_FD*.txt
+
+# Ignore bulky experiment folders by default (~2.5 GB)
+Models/**
+Dataset/**
+Results/**
+
+# Re-include ONLY the 16 deployed model & preprocessing artifacts (~14.11 MB)
+!Models/
+!Models/Unified_Classification/
+!Models/Unified_Classification/unified_cmapss_cls_deployment_bundle.joblib
+
+!Models/Anomaly_Detection/
+!Models/Anomaly_Detection/Protocol_B_Calibration_Audit/
+!Models/Anomaly_Detection/Protocol_B_Calibration_Audit/LODO_FD001__MethodC_IndepCal__Isolation_Forest.joblib
+!Models/Anomaly_Detection/Protocol_B_Calibration_Audit/LODO_FD002__MethodC_IndepCal__Isolation_Forest.joblib
+!Models/Anomaly_Detection/Protocol_B_Calibration_Audit/LODO_FD003__MethodC_IndepCal__Isolation_Forest.joblib
+!Models/Anomaly_Detection/Protocol_B_Calibration_Audit/LODO_FD004__MethodC_IndepCal__Isolation_Forest.joblib
+
+!Models/RUL_Prediction/
+!Models/RUL_Prediction/FD001/
+!Models/RUL_Prediction/FD001/fd001_final_rul_pipeline.joblib
+!Models/RUL_Prediction/FD002/
+!Models/RUL_Prediction/FD002/fd002_final_rul_pipeline.joblib
+
+!Dataset/
+!Dataset/Processed/
+!Dataset/Processed/FD002/
+!Dataset/Processed/FD002/artifacts/
+!Dataset/Processed/FD002/artifacts/operating_setting_scaler.joblib
+!Dataset/Processed/FD002/artifacts/operating_regime_kmeans.joblib
+!Dataset/Processed/FD002/artifacts/preprocessing_config.json
+
+!Results/
+!Results/*.md
+!Results/Preprocessing_Verification/
+!Results/Preprocessing_Verification/*/
+!Results/Preprocessing_Verification/*/*.md
+
+!Results/FD003/
+!Results/FD003/*.md
+!Results/FD003/RUL/
+!Results/FD003/RUL/Models/
+!Results/FD003/RUL/Models/fd003_best_rul_pipeline.joblib
+!Results/FD003/RUL/Models/rul_feature_schema.json
+
+!Results/FD004/
+!Results/FD004/*.md
+!Results/FD004/RUL/
+!Results/FD004/RUL/Models/
+!Results/FD004/RUL/Models/FD004_final_selected_rul_bundle.joblib
+!Results/FD004/Preprocessing/
+!Results/FD004/Preprocessing/Common/
+!Results/FD004/Preprocessing/Common/operating_setting_scaler.joblib
+!Results/FD004/Preprocessing/Common/operating_regime_kmeans.joblib
+!Results/FD004/Preprocessing/Common/regime_normalisation_params.json
